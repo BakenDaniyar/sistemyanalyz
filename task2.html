@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 2 - Формирование требований</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #f5576c;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #f5576c;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #f5576c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .requirements-grid {
+            display: grid;
+            gap: 15px;
+        }
+        .requirement-card {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe8ec 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #f5576c;
+            transition: transform 0.3s;
+        }
+        .requirement-card:hover {
+            transform: translateX(10px);
+        }
+        .requirement-card h3 {
+            color: #f5576c;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .requirement-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .badge-functional {
+            background: #48bb78;
+            color: white;
+        }
+        .badge-nonfunctional {
+            background: #4299e1;
+            color: white;
+        }
+        .quality-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .metric-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(245, 87, 108, 0.2);
+            transition: transform 0.3s;
+        }
+        .metric-card:hover {
+            transform: scale(1.05);
+        }
+        .metric-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+        .metric-name {
+            font-weight: bold;
+            color: #f5576c;
+            margin-bottom: 8px;
+        }
+        .metric-value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .metric-desc {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .btn {
+            padding: 15px 30px;
+            background: #f5576c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #e04858;
+        }
+        .btn-next {
+            background: #48bb78;
+        }
+        .btn-next:hover {
+            background: #38a169;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Задание 2</h1>
+        <p class="subtitle">Формирование требований</p>
+
+        <!-- Функциональные требования -->
+        <div class="section">
+            <h2>✅ Функциональные требования</h2>
+            <div class="requirements-grid" id="functionalRequirements"></div>
+        </div>
+
+        <!-- Нефункциональные требования -->
+        <div class="section">
+            <h2>⚙️ Нефункциональные требования</h2>
+            <div class="requirements-grid" id="nonfunctionalRequirements"></div>
+        </div>
+
+        <!-- Критерии качества модели -->
+        <div class="section">
+            <h2>🎯 Критерии качества модели</h2>
+            <div class="quality-metrics" id="qualityMetrics"></div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="task1.html" class="btn">← Задание 1</a>
+            <a href="task3.html" class="btn btn-next">Задание 3 →</a>
+        </div>
+    </div>
+
+    <script>
+        // ОБЪЯСНЕНИЕ: Функциональные требования - ЧТО должна делать система
+        // Это конкретные функции, которые пользователь видит и использует
+        const functionalRequirements = [
+            {
+                id: 1,
+                title: "Персонализированные рекомендации",
+                description: "Система должна показывать 5-10 товаров на главной странице, подобранных специально для каждого пользователя на основе его истории покупок и просмотров",
+                icon: "🎯"
+            },
+            {
+                id: 2,
+                title: "Похожие товары",
+                description: "На странице товара показывать 4-6 похожих товаров из той же категории с учетом цены, стиля и бренда",
+                icon: "👔"
+            },
+            {
+                id: 3,
+                title: "Часто покупают вместе",
+                description: "Показывать комплекты товаров, которые другие покупатели приобретали вместе (например, рубашка + галстук + туфли)",
+                icon: "🛍️"
+            },
+            {
+                id: 4,
+                title: "Фильтрация по размеру",
+                description: "Рекомендовать только товары подходящего размера пользователя (если размер указан в профиле)",
+                icon: "📏"
+            },
+            {
+                id: 5,
+                title: "Популярное в категории",
+                description: "Показывать топ-10 самых популярных товаров в каждой категории для новых пользователей",
+                icon: "🔥"
+            },
+            {
+                id: 6,
+                title: "История просмотров",
+                description: "Отслеживать и сохранять последние 20 просмотренных товаров для каждого пользователя",
+                icon: "📜"
+            }
+        ];
+
+        // ОБЪЯСНЕНИЕ: Нефункциональные требования - КАК система должна работать
+        // Это качественные характеристики: скорость, надежность, безопасность
+        const nonfunctionalRequirements = [
+            {
+                id: 1,
+                title: "Производительность",
+                description: "Время генерации рекомендаций не должно превышать 300 миллисекунд. Пользователь не должен ждать!",
+                icon: "⚡"
+            },
+            {
+                id: 2,
+                title: "Масштабируемость",
+                description: "Система должна обрабатывать запросы от 100,000+ одновременных пользователей без замедления",
+                icon: "📈"
+            },
+            {
+                id: 3,
+                title: "Доступность",
+                description: "Система должна работать 24/7 с доступностью 99.9% (не более 8 часов простоя в год)",
+                icon: "🌐"
+            },
+            {
+                id: 4,
+                title: "Безопасность данных",
+                description: "Все персональные данные должны быть зашифрованы. Соответствие GDPR и закону РК о персональных данных",
+                icon: "🔒"
+            },
+            {
+                id: 5,
+                title: "Точность рекомендаций",
+                description: "Минимум 70% рекомендованных товаров должны быть релевантны (интересны) пользователю",
+                icon: "🎯"
+            },
+            {
+                id: 6,
+                title: "Обновление модели",
+                description: "ML-модель должна переобучаться автоматически каждую неделю с учетом новых данных",
+                icon: "🔄"
+            }
+        ];
+
+        // ОБЪЯСНЕНИЕ: Критерии качества - метрики для оценки работы модели
+        // Эти числа помогут понять, насколько хорошо работает система
+        const qualityMetrics = [
+            {
+                name: "Precision",
+                value: "> 70%",
+                description: "Точность: из 10 рекомендаций 7+ релевантны",
+                icon: "🎯",
+                formula: "TP / (TP + FP)"
+            },
+            {
+                name: "Recall",
+                value: "> 60%",
+                description: "Полнота: находим 60%+ интересных товаров",
+                icon: "🔍",
+                formula: "TP / (TP + FN)"
+            },
+            {
+                name: "CTR",
+                value: "> 15%",
+                description: "Кликабельность: 15%+ кликают на рекомендации",
+                icon: "👆",
+                formula: "Клики / Показы × 100%"
+            },
+            {
+                name: "Conversion",
+                value: "> 5%",
+                description: "Конверсия: 5%+ покупают из рекомендаций",
+                icon: "💰",
+                formula: "Покупки / Клики × 100%"
+            },
+            {
+                name: "Coverage",
+                value: "> 80%",
+                description: "Охват: рекомендуем 80%+ товаров каталога",
+                icon: "📊",
+                formula: "Рекомендованные / Всего × 100%"
+            },
+            {
+                name: "NDCG",
+                value: "> 0.75",
+                description: "Качество ранжирования (0 до 1)",
+                icon: "📈",
+                formula: "DCG / IDCG"
+            }
+        ];
+
+        // ОБЪЯСНЕНИЕ: Функция для отрисовки функциональных требований
+        function renderFunctionalRequirements() {
+            const container = document.getElementById('functionalRequirements');
+            container.innerHTML = functionalRequirements.map(req => `
+                <div class="requirement-card">
+                    <h3>
+                        <span>${req.icon}</span>
+                        ${req.title}
+                        <span class="badge badge-functional">Функциональное</span>
+                    </h3>
+                    <p>${req.description}</p>
+                </div>
+            `).join('');
+        }
+
+        // ОБЪЯСНЕНИЕ: Функция для отрисовки нефункциональных требований
+        function renderNonfunctionalRequirements() {
+            const container = document.getElementById('nonfunctionalRequirements');
+            container.innerHTML = nonfunctionalRequirements.map(req => `
+                <div class="requirement-card">
+                    <h3>
+                        <span>${req.icon}</span>
+                        ${req.title}
+                        <span class="badge badge-nonfunctional">Нефункциональное</span>
+                    </h3>
+                    <p>${req.description}</p>
+                </div>
+            `).join('');
+        }
+
+        // ОБЪЯСНЕНИЕ: Функция для отрисовки метрик качества
+        function renderQualityMetrics() {
+            const container = document.getElementById('qualityMetrics');
+            container.innerHTML = qualityMetrics.map(metric => `
+                <div class="metric-card">
+                    <div class="metric-icon">${metric.icon}</div>
+                    <div class="metric-name">${metric.name}</div>
+                    <div class="metric-value">${metric.value}</div>
+                    <div class="metric-desc">${metric.description}</div>
+                    <div style="margin-top: 10px; font-size: 0.85em; color: #999; font-family: monospace;">
+                        ${metric.formula}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ОБЪЯСНЕНИЕ: Запускаем все функции при загрузке страницы
+        window.onload = function() {
+            renderFunctionalRequirements();
+            renderNonfunctionalRequirements();
+            renderQualityMetrics();
+        };
+    </script>
+</body>
+</html>

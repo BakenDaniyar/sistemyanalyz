@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Системный анализ Data Science проекта</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .subtitle {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .project-info {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-size: 1.1em;
+        }
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .task-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .task-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+        }
+        .task-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .task-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .task-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .task-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .topic-tag {
+            background: #e0e7ff;
+            color: #667eea;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        .progress-bar {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .progress-bar h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .progress-track {
+            background: #e0e7ff;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .info-card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        .info-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .demo-button {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(72, 187, 120, 0.4);
+            transition: transform 0.3s;
+        }
+        .demo-button:hover {
+            transform: scale(1.05);
+        }
+        .footer {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <div class="header">
+            <h1>🎓 Системный анализ Data Science проекта</h1>
+            <p class="subtitle">Рекомендательная система для интернет-магазина одежды</p>
+            <div class="project-info">
+                <strong>Вариант 3:</strong> Рекомендательная система для интернет-магазина одежды<br>
+                <strong>Технологии:</strong> JavaScript, HTML, CSS, Machine Learning алгоритмы<br>
+                <strong>Подход:</strong> Hybrid (Collaborative Filtering + Content-Based)
+            </div>
+        </div>
+
+        <!-- Прогресс -->
+        <div class="progress-bar">
+            <h3>📈 Прогресс выполнения проекта</h3>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill">0%</div>
+            </div>
+        </div>
+
+        <!-- Информационные карточки -->
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="info-card-icon">📊</div>
+                <h3>7 заданий</h3>
+                <p>Полный системный анализ от проблемы до внедрения</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-icon">🎯</div>
+                <h3>Hybrid подход</h3>
+                <p>Комбинация Collaborative и Content-Based методов</p>
+            </div>
+            <div class="info-card">
+                <div class="info-card-icon">💻</div>
+                <h3>JavaScript</h3>
+                <p>Все реализовано на чистом JS без фреймворков</p>
+            </div>
+        </div>
+
+        <!-- Задания -->
+        <div class="tasks-grid" id="tasksGrid"></div>
+
+        <!-- Демо -->
+        <div style="text-align: center; background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+            <h2 style="color: #667eea; margin-bottom: 15px;">🚀 Готовы увидеть систему в действии?</h2>
+            <p style="color: #666; font-size: 1.1em; margin-bottom: 20px;">
+                Посмотрите работающую демонстрацию рекомендательной системы
+            </p>
+            <a href="https://claude.site/artifacts/..." class="demo-button">
+                Открыть интерактивное демо →
+            </a>
+        </div>
+
+        <!-- Футер -->
+        <div class="footer" style="margin-top: 30px;">
+            <p style="color: #666;">
+                Разработано как курсовой проект по дисциплине<br>
+                <strong>"Применение системного анализа для проектирования и оценки Data Science-решений"</strong>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ОБЪЯСНЕНИЕ: Данные о всех 7 заданиях
+        const tasks = [
+            {
+                number: 1,
+                title: "Определение проблемы как системы",
+                description: "Выделяем элементы системы, определяем стейкхолдеров и строим контекстную диаграмму взаимодействий",
+                topics: ["Элементы системы", "Стейкхолдеры", "Контекстная диаграмма"],
+                file: "task1.html"
+            },
+            {
+                number: 2,
+                title: "Формирование требований",
+                description: "Определяем функциональные и нефункциональные требования, формулируем критерии качества модели",
+                topics: ["Функциональные требования", "Нефункциональные требования", "Метрики качества"],
+                file: "task2.html"
+            },
+            {
+                number: 3,
+                title: "Анализ данных",
+                description: "Определяем необходимые данные, оцениваем источники и качество данных, составляем таблицу рисков",
+                topics: ["Источники данных", "Качество данных", "Риски данных"],
+                file: "task3.html"
+            },
+            {
+                number: 4,
+                title: "Выбор методологии и модели",
+                description: "Предлагаем подход моделирования, обосновываем выбор и строим диаграмму вариантов реализации",
+                topics: ["Content-Based", "Collaborative Filtering", "Hybrid подход"],
+                file: "task4.html"
+            },
+            {
+                number: 5,
+                title: "Проектирование архитектуры",
+                description: "Разрабатываем архитектуру системы, создаем UML-диаграмму и блок-схему алгоритма",
+                topics: ["Архитектура", "UML-диаграмма", "Блок-схема", "Tech Stack"],
+                file: "task5.html"
+            },
+            {
+                number: 6,
+                title: "Определение KPI и рисков",
+                description: "Формулируем критерии успешности и анализируем технические, организационные, правовые и этические риски",
+                topics: ["KPI метрики", "Технические риски", "Организационные риски", "Правовые риски"],
+                file: "task6.html"
+            },
+            {
+                number: 7,
+                title: "Вывод о жизнеспособности",
+                description: "Системная интерпретация результатов, итоговая оценка и план внедрения проекта",
+                topics: ["Оценка 8.5/10", "План внедрения", "Рекомендации"],
+                file: "task7.html"
+            }
+        ];
+
+        // ОБЪЯСНЕНИЕ: Отрисовываем карточки заданий
+        function renderTasks() {
+            const container = document.getElementById('tasksGrid');
+            container.innerHTML = tasks.map(task => `
+                <a href="${task.file}" class="task-card">
+                    <div class="task-number">${task.number}</div>
+                    <div class="task-title">${task.title}</div>
+                    <div class="task-description">${task.description}</div>
+                    <div class="task-topics">
+                        ${task.topics.map(topic => `<span class="topic-tag">${topic}</span>`).join('')}
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        // ОБЪЯСНЕНИЕ: Анимация прогресс-бара
+        function animateProgress() {
+            const progressFill = document.getElementById('progressFill');
+            let progress = 0;
+            const target = 100; // все задания выполнены
+            const increment = 2;
+            
+            const timer = setInterval(() => {
+                progress += increment;
+                if (progress >= target) {
+                    progress = target;
+                    clearInterval(timer);
+                }
+                progressFill.style.width = progress + '%';
+                progressFill.textContent = progress + '%';
+            }, 20);
+        }
+
+        // ОБЪЯСНЕНИЕ: Запускаем при загрузке страницы
+        window.onload = function() {
+            renderTasks();
+            setTimeout(animateProgress, 500);
+        };
+    </script>
+</body>
+</html>

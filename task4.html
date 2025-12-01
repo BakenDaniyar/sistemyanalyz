@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 4 - Выбор методологии и модели</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #38a169;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        h2 {
+            color: #38a169;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #38a169;
+        }
+        .approaches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .approach-card {
+            background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border: 3px solid #38a169;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .approach-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(56, 161, 105, 0.3);
+        }
+        .approach-card.selected {
+            border-color: #2f855a;
+            background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
+        }
+        .approach-card h3 {
+            color: #38a169;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4em;
+        }
+        .pros-cons {
+            margin-top: 15px;
+        }
+        .pros-cons h4 {
+            margin-bottom: 8px;
+            font-size: 1em;
+        }
+        .pros {
+            color: #2f855a;
+        }
+        .cons {
+            color: #c53030;
+        }
+        .pros-cons ul {
+            margin-left: 20px;
+            font-size: 0.95em;
+        }
+        .pros-cons li {
+            margin-bottom: 5px;
+        }
+        .justification {
+            background: #fef5e7;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #f39c12;
+            margin-top: 20px;
+        }
+        .justification h3 {
+            color: #f39c12;
+            margin-bottom: 15px;
+        }
+        .comparison-table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .comparison-table th {
+            background: #38a169;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        .comparison-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .comparison-table tr:hover {
+            background: #f0fff4;
+        }
+        .score {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .score-high {
+            color: #38a169;
+        }
+        .score-medium {
+            color: #f39c12;
+        }
+        .score-low {
+            color: #e53e3e;
+        }
+        .diagram-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #implementationDiagram {
+            width: 100%;
+            height: 600px;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .btn {
+            padding: 15px 30px;
+            background: #38a169;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #2f855a;
+        }
+        .btn-next {
+            background: #4299e1;
+        }
+        .btn-next:hover {
+            background: #3182ce;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Задание 4</h1>
+        <p class="subtitle">Выбор методологии и модели</p>
+
+        <!-- Подходы моделирования -->
+        <div class="section">
+            <h2>🎯 Подходы моделирования</h2>
+            <div class="approaches-grid" id="approaches"></div>
+        </div>
+
+        <!-- Обоснование выбора -->
+        <div class="section">
+            <h2>✅ Обоснование выбора</h2>
+            <div class="justification">
+                <h3>🏆 Выбран: Гибридный (Hybrid) подход</h3>
+                <p style="line-height: 1.8; color: #555; margin-bottom: 15px;">
+                    Мы выбираем гибридный подход, потому что он <strong>объединяет преимущества</strong> 
+                    всех методов и компенсирует их недостатки. Вот почему это лучший выбор:
+                </p>
+                <ul style="margin-left: 25px; line-height: 1.8; color: #555;">
+                    <li><strong>Решает проблему холодного старта:</strong> Новые пользователи получают рекомендации через Content-Based</li>
+                    <li><strong>Высокая точность:</strong> Для постоянных клиентов используем Collaborative Filtering</li>
+                    <li><strong>Разнообразие:</strong> Комбинация методов дает более широкий выбор товаров</li>
+                    <li><strong>Адаптивность:</strong> Система автоматически выбирает лучший метод в зависимости от ситуации</li>
+                    <li><strong>Масштабируемость:</strong> Легко добавить новые методы в будущем</li>
+                </ul>
+            </div>
+
+            <!-- Сравнительная таблица -->
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Критерий</th>
+                        <th>Content-Based</th>
+                        <th>Collaborative</th>
+                        <th>Hybrid</th>
+                    </tr>
+                </thead>
+                <tbody id="comparisonTable"></tbody>
+            </table>
+        </div>
+
+        <!-- Диаграмма вариантов реализации -->
+        <div class="section">
+            <h2>📊 Диаграмма вариантов реализации</h2>
+            <div class="diagram-container">
+                <svg id="implementationDiagram" viewBox="0 0 1000 600"></svg>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="task3.html" class="btn">← Задание 3</a>
+            <a href="task5.html" class="btn btn-next">Задание 5 →</a>
+        </div>
+    </div>
+
+    <script>
+        // ОБЪЯСНЕНИЕ: Три основных подхода к рекомендательным системам
+        const approaches = [
+            {
+                name: "Content-Based Filtering",
+                icon: "🎯",
+                description: "Рекомендации на основе характеристик товаров (категория, цена, бренд, цвет)",
+                pros: [
+                    "Работает для новых пользователей",
+                    "Не нужны данные о других пользователях",
+                    "Легко объяснить почему рекомендован товар",
+                    "Быстрый расчет"
+                ],
+                cons: [
+                    "Ограниченное разнообразие (похожее на похожее)",
+                    "Нужно хорошее описание товаров",
+                    "Не учитывает мнение других пользователей"
+                ]
+            },
+            {
+                name: "Collaborative Filtering",
+                icon: "👥",
+                description: "Рекомендации на основе поведения похожих пользователей ('те кто купил X, также купили Y')",
+                pros: [
+                    "Находит неожиданные связи между товарами",
+                    "Не нужно знать характеристики товаров",
+                    "Учитывает 'мудрость толпы'",
+                    "Высокая точность для активных пользователей"
+                ],
+                cons: [
+                    "Проблема холодного старта (новые пользователи)",
+                    "Нужно много данных о покупках",
+                    "Медленнее чем Content-Based",
+                    "Сложно масштабировать"
+                ]
+            },
+            {
+                name: "Hybrid (Гибридный)",
+                icon: "🚀",
+                description: "Комбинация Content-Based и Collaborative - берем лучшее из обоих миров",
+                pros: [
+                    "Решает проблему холодного старта",
+                    "Высокая точность для всех пользователей",
+                    "Разнообразные рекомендации",
+                    "Адаптируется к ситуации",
+                    "Лучшее качество в целом"
+                ],
+                cons: [
+                    "Более сложная реализация",
+                    "Требует настройки весов методов",
+                    "Больше вычислительных ресурсов"
+                ],
+                selected: true
+            }
+        ];
+
+        // ОБЪЯСНЕНИЕ: Сравнение методов по разным критериям
+        const comparison = [
+            {
+                criteria: "Точность рекомендаций",
+                contentBased: { score: 7, label: "Хорошо" },
+                collaborative: { score: 8, label: "Отлично" },
+                hybrid: { score: 9, label: "Лучший" }
+            },
+            {
+                criteria: "Холодный старт",
+                contentBased: { score: 9, label: "Отлично" },
+                collaborative: { score: 3, label: "Плохо" },
+                hybrid: { score: 9, label: "Отлично" }
+            },
+            {
+                criteria: "Разнообразие",
+                contentBased: { score: 5, label: "Средне" },
+                collaborative: { score: 8, label: "Хорошо" },
+                hybrid: { score: 9, label: "Отлично" }
+            },
+            {
+                criteria: "Скорость работы",
+                contentBased: { score: 9, label: "Быстро" },
+                collaborative: { score: 6, label: "Средне" },
+                hybrid: { score: 7, label: "Хорошо" }
+            },
+            {
+                criteria: "Простота реализации",
+                contentBased: { score: 9, label: "Просто" },
+                collaborative: { score: 7, label: "Средне" },
+                hybrid: { score: 5, label: "Сложно" }
+            }
+        ];
+
+        // ОБЪЯСНЕНИЕ: Отрисовываем карточки подходов
+        function renderApproaches() {
+            const container = document.getElementById('approaches');
+            container.innerHTML = approaches.map(approach => `
+                <div class="approach-card ${approach.selected ? 'selected' : ''}">
+                    <h3>
+                        <span style="font-size: 1.5em;">${approach.icon}</span>
+                        ${approach.name}
+                    </h3>
+                    <p style="color: #555; margin-bottom: 15px;">${approach.description}</p>
+                    
+                    <div class="pros-cons">
+                        <h4 class="pros">✅ Преимущества:</h4>
+                        <ul class="pros">
+                            ${approach.pros.map(pro => `<li>${pro}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    <div class="pros-cons" style="margin-top: 12px;">
+                        <h4 class="cons">❌ Недостатки:</h4>
+                        <ul class="cons">
+                            ${approach.cons.map(con => `<li>${con}</li>`).join('')}
+                        </ul>
+                    </div>
+                    
+                    ${approach.selected ? '<div style="margin-top: 15px; padding: 10px; background: #2f855a; color: white; text-align: center; border-radius: 8px; font-weight: bold;">🏆 ВЫБРАННЫЙ ПОДХОД</div>' : ''}
+                </div>
+            `).join('');
+        }
+
+        // ОБЪЯСНЕНИЕ: Отрисовываем сравнительную таблицу
+        function renderComparisonTable() {
+            const tbody = document.getElementById('comparisonTable');
+            tbody.innerHTML = comparison.map(row => {
+                const getScoreClass = (score) => {
+                    if (score >= 8) return 'score-high';
+                    if (score >= 6) return 'score-medium';
+                    return 'score-low';
+                };
+                
+                return `
+                    <tr>
+                        <td style="text-align: left; font-weight: bold;">${row.criteria}</td>
+                        <td>
+                            <span class="score ${getScoreClass(row.contentBased.score)}">
+                                ${row.contentBased.score}/10
+                            </span>
+                            <br><small>${row.contentBased.label}</small>
+                        </td>
+                        <td>
+                            <span class="score ${getScoreClass(row.collaborative.score)}">
+                                ${row.collaborative.score}/10
+                            </span>
+                            <br><small>${row.collaborative.label}</small>
+                        </td>
+                        <td>
+                            <span class="score ${getScoreClass(row.hybrid.score)}">
+                                ${row.hybrid.score}/10
+                            </span>
+                            <br><small>${row.hybrid.label}</small>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ОБЪЯСНЕНИЕ: Рисуем диаграмму вариантов реализации
+        function drawImplementationDiagram() {
+            const svg = document.getElementById('implementationDiagram');
+            
+            // Корневой узел
+            drawNode(svg, 500, 50, 'Рекомендательная система', '#38a169', 220);
+            
+            // Первый уровень - по типу пользователя
+            drawNode(svg, 200, 150, 'Новый\nпользователь', '#4299e1', 140);
+            drawNode(svg, 500, 150, 'Активный\nпользователь', '#4299e1', 140);
+            drawNode(svg, 800, 150, 'Просмотр\nтовара', '#4299e1', 140);
+            
+            drawLine(svg, 500, 80, 200, 150);
+            drawLine(svg, 500, 80, 500, 150);
+            drawLine(svg, 500, 80, 800, 150);
+            
+            // Второй уровень - методы
+            drawNode(svg, 120, 280, 'Content-Based\n(популярное)', '#9f7aea', 140);
+            drawNode(svg, 280, 280, 'Trending\n(топ товары)', '#9f7aea', 140);
+            
+            drawNode(svg, 420, 280, 'Collaborative\nFiltering', '#9f7aea', 140);
+            drawNode(svg, 580, 280, 'Hybrid\n(60%+40%)', '#9f7aea', 140);
+            
+            drawNode(svg, 720, 280, 'Content-Based\n(похожие)', '#9f7aea', 140);
+            drawNode(svg, 880, 280, 'Frequently\nBought Together', '#9f7aea', 140);
+            
+            drawLine(svg, 200, 180, 120, 280);
+            drawLine(svg, 200, 180, 280, 280);
+            
+            drawLine(svg, 500, 180, 420, 280);
+            drawLine(svg, 500, 180, 580, 280);
+            
+            drawLine(svg, 800, 180, 720, 280);
+            drawLine(svg, 800, 180, 880, 280);
+            
+            // Третий уровень - результат
+            drawNode(svg, 200, 410, 'Топ-10\nрекомендаций', '#48bb78', 140);
+            drawNode(svg, 500, 410, 'Персональные\nрекомендации', '#48bb78', 140);
+            drawNode(svg, 800, 410, 'Похожие товары\n+ комплекты', '#48bb78', 140);
+            
+            drawLine(svg, 120, 310, 200, 410);
+            drawLine(svg, 280, 310, 200, 410);
+            
+            drawLine(svg, 420, 310, 500, 410);
+            drawLine(svg, 580, 310, 500, 410);
+            
+            drawLine(svg, 720, 310, 800, 410);
+            drawLine(svg, 880, 310, 800, 410);
+            
+            // Финальный уровень
+            drawNode(svg, 500, 530, 'Показ пользователю', '#f39c12', 180);
+            
+            drawLine(svg, 200, 440, 500, 530);
+            drawLine(svg, 500, 440, 500, 530);
+            drawLine(svg, 800, 440, 500, 530);
+        }
+
+        // ОБЪЯСНЕНИЕ: Функция для рисования узла (прямоугольника с текстом)
+        function drawNode(svg, x, y, text, color, width) {
+            const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            rect.setAttribute("x", x - width/2);
+            rect.setAttribute("y", y);
+            rect.setAttribute("width", width);
+            rect.setAttribute("height", 60);
+            rect.setAttribute("fill", color);
+            rect.setAttribute("rx", 10);
+            svg.appendChild(rect);
+
+            const lines = text.split('\n');
+            lines.forEach((line, i) => {
+                const textEl = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                textEl.setAttribute("x", x);
+                textEl.setAttribute("y", y + 25 + (i * 16));
+                textEl.setAttribute("text-anchor", "middle");
+                textEl.setAttribute("fill", "white");
+                textEl.setAttribute("font-size", "13");
+                textEl.setAttribute("font-weight", "bold");
+                textEl.textContent = line;
+                svg.appendChild(textEl);
+            });
+        }
+
+        // ОБЪЯСНЕНИЕ: Функция для рисования линии между узлами
+        function drawLine(svg, x1, y1, x2, y2) {
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", x1);
+            line.setAttribute("y1", y1);
+            line.setAttribute("x2", x2);
+            line.setAttribute("y2", y2);
+            line.setAttribute("stroke", "#999");
+            line.setAttribute("stroke-width", "2");
+            svg.appendChild(line);
+        }
+
+        // ОБЪЯСНЕНИЕ: Запускаем при загрузке страницы
+        window.onload = function() {
+            renderApproaches();
+            renderComparisonTable();
+            drawImplementationDiagram();
+        };
+    </script>
+</body>
+</html>

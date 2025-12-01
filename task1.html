@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 1 - Определение проблемы как системы</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f8f9ff;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .icon {
+            width: 30px;
+            height: 30px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        .element-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .element-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .element-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(102, 126, 234, 0.3);
+        }
+        .element-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .element-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        .stakeholder-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .stakeholder {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .stakeholder-emoji {
+            font-size: 1.5em;
+        }
+        .diagram-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        #contextDiagram {
+            width: 100%;
+            height: 500px;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+        .btn {
+            padding: 15px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #5568d3;
+        }
+        .btn-next {
+            background: #48bb78;
+        }
+        .btn-next:hover {
+            background: #38a169;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Задание 1</h1>
+        <p class="subtitle">Определение проблемы как системы</p>
+
+        <!-- Элементы системы -->
+        <div class="section">
+            <h2><span class="icon">🧩</span> Элементы системы</h2>
+            <div class="element-grid" id="systemElements"></div>
+        </div>
+
+        <!-- Внешняя среда и стейкхолдеры -->
+        <div class="section">
+            <h2><span class="icon">👥</span> Внешняя среда и стейкхолдеры</h2>
+            <div class="stakeholder-list" id="stakeholders"></div>
+        </div>
+
+        <!-- Контекстная диаграмма -->
+        <div class="section">
+            <h2><span class="icon">📊</span> Контекстная диаграмма</h2>
+            <div class="diagram-container">
+                <svg id="contextDiagram" viewBox="0 0 800 500"></svg>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="index.html" class="btn">🏠 Главная</a>
+            <a href="task2.html" class="btn btn-next">Задание 2 →</a>
+        </div>
+    </div>
+
+    <script>
+        // ОБЪЯСНЕНИЕ: Определяем элементы нашей рекомендательной системы
+        // Каждый элемент - это важная часть системы
+        const systemElements = [
+            {
+                title: "Пользователи",
+                description: "Покупатели одежды с разными предпочтениями, размерами и стилями",
+                emoji: "👤"
+            },
+            {
+                title: "Каталог товаров",
+                description: "База данных одежды с характеристиками: категория, цена, размер, цвет, бренд",
+                emoji: "👕"
+            },
+            {
+                title: "История взаимодействий",
+                description: "Просмотры, покупки, добавления в корзину, оценки товаров",
+                emoji: "📜"
+            },
+            {
+                title: "Алгоритм рекомендаций",
+                description: "ML-модель, которая анализирует данные и предлагает товары",
+                emoji: "🤖"
+            },
+            {
+                title: "Интерфейс рекомендаций",
+                description: "Блоки 'Вам может понравиться', 'Похожие товары' на сайте",
+                emoji: "💻"
+            },
+            {
+                title: "Система аналитики",
+                description: "Сбор метрик: клики, конверсии, время просмотра",
+                emoji: "📈"
+            }
+        ];
+
+        // ОБЪЯСНЕНИЕ: Стейкхолдеры - это люди/организации, которых касается система
+        const stakeholders = [
+            { name: "Покупатели", role: "Хотят быстро найти подходящую одежду", emoji: "🛍️" },
+            { name: "Владелец магазина", role: "Хочет увеличить продажи и прибыль", emoji: "💼" },
+            { name: "Маркетологи", role: "Анализируют поведение и тренды", emoji: "📊" },
+            { name: "Менеджеры", role: "Управляют ассортиментом и запасами", emoji: "👔" },
+            { name: "Data Scientists", role: "Разрабатывают и улучшают алгоритмы", emoji: "🔬" },
+            { name: "Поставщики", role: "Предоставляют товары", emoji: "🚚" },
+            { name: "IT-отдел", role: "Поддерживают инфраструктуру", emoji: "⚙️" }
+        ];
+
+        // ОБЪЯСНЕНИЕ: Рендерим (отрисовываем) элементы системы на странице
+        function renderSystemElements() {
+            const container = document.getElementById('systemElements');
+            container.innerHTML = systemElements.map(element => `
+                <div class="element-card">
+                    <h3>${element.emoji} ${element.title}</h3>
+                    <p>${element.description}</p>
+                </div>
+            `).join('');
+        }
+
+        // ОБЪЯСНЕНИЕ: Рендерим стейкхолдеров
+        function renderStakeholders() {
+            const container = document.getElementById('stakeholders');
+            container.innerHTML = stakeholders.map(sh => `
+                <div class="stakeholder">
+                    <span class="stakeholder-emoji">${sh.emoji}</span>
+                    <div>
+                        <strong>${sh.name}</strong>
+                        <div style="font-size: 0.9em; color: #666;">${sh.role}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ОБЪЯСНЕНИЕ: Рисуем контекстную диаграмму с помощью SVG
+        // Это визуализация того, как система взаимодействует с внешним миром
+        function drawContextDiagram() {
+            const svg = document.getElementById('contextDiagram');
+            
+            // Центральная система
+            const centerX = 400;
+            const centerY = 250;
+            
+            // ОБЪЯСНЕНИЕ: Создаем центральный прямоугольник (наша система)
+            const system = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            system.setAttribute("x", centerX - 100);
+            system.setAttribute("y", centerY - 60);
+            system.setAttribute("width", 200);
+            system.setAttribute("height", 120);
+            system.setAttribute("fill", "#667eea");
+            system.setAttribute("rx", 10);
+            svg.appendChild(system);
+
+            const systemText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            systemText.setAttribute("x", centerX);
+            systemText.setAttribute("y", centerY);
+            systemText.setAttribute("text-anchor", "middle");
+            systemText.setAttribute("fill", "white");
+            systemText.setAttribute("font-size", "16");
+            systemText.setAttribute("font-weight", "bold");
+            systemText.textContent = "Рекомендательная";
+            svg.appendChild(systemText);
+
+            const systemText2 = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            systemText2.setAttribute("x", centerX);
+            systemText2.setAttribute("y", centerY + 25);
+            systemText2.setAttribute("text-anchor", "middle");
+            systemText2.setAttribute("fill", "white");
+            systemText2.setAttribute("font-size", "16");
+            systemText2.setAttribute("font-weight", "bold");
+            systemText2.textContent = "система";
+            svg.appendChild(systemText2);
+
+            // ОБЪЯСНЕНИЕ: Внешние сущности (кто взаимодействует с системой)
+            const entities = [
+                { name: "Пользователи", x: 100, y: 100, input: "Просмотры\nПокупки", output: "Рекомендации\nПредложения" },
+                { name: "База товаров", x: 700, y: 100, input: "Характеристики\nтоваров", output: "Запросы\nтоваров" },
+                { name: "Аналитики", x: 700, y: 400, input: "", output: "Метрики\nОтчеты" },
+                { name: "Администраторы", x: 100, y: 400, input: "Настройки\nПравила", output: "Статус\nЛоги" }
+            ];
+
+            // ОБЪЯСНЕНИЕ: Для каждой внешней сущности рисуем прямоугольник и стрелки
+            entities.forEach(entity => {
+                // Прямоугольник внешней сущности
+                const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                rect.setAttribute("x", entity.x - 60);
+                rect.setAttribute("y", entity.y - 30);
+                rect.setAttribute("width", 120);
+                rect.setAttribute("height", 60);
+                rect.setAttribute("fill", "#48bb78");
+                rect.setAttribute("rx", 8);
+                svg.appendChild(rect);
+
+                const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                text.setAttribute("x", entity.x);
+                text.setAttribute("y", entity.y + 5);
+                text.setAttribute("text-anchor", "middle");
+                text.setAttribute("fill", "white");
+                text.setAttribute("font-size", "14");
+                text.setAttribute("font-weight", "bold");
+                text.textContent = entity.name;
+                svg.appendChild(text);
+
+                // Стрелки (линии связи)
+                drawArrow(svg, entity.x, entity.y, centerX, centerY, entity.input, "#4299e1");
+                drawArrow(svg, centerX, centerY, entity.x, entity.y, entity.output, "#ed8936");
+            });
+        }
+
+        // ОБЪЯСНЕНИЕ: Функция для рисования стрелки между двумя точками
+        function drawArrow(svg, x1, y1, x2, y2, label, color) {
+            // Вычисляем направление стрелки
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const length = Math.sqrt(dx * dx + dy * dy);
+            const unitX = dx / length;
+            const unitY = dy / length;
+
+            // Укорачиваем линию, чтобы не накладывалась на прямоугольники
+            const startX = x1 + unitX * 60;
+            const startY = y1 + unitY * 35;
+            const endX = x2 - unitX * 110;
+            const endY = y2 - unitY * 70;
+
+            // Линия
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", startX);
+            line.setAttribute("y1", startY);
+            line.setAttribute("x2", endX);
+            line.setAttribute("y2", endY);
+            line.setAttribute("stroke", color);
+            line.setAttribute("stroke-width", "2");
+            line.setAttribute("marker-end", "url(#arrowhead-" + color.slice(1) + ")");
+            svg.appendChild(line);
+
+            // Метка на стрелке
+            if (label) {
+                const midX = (startX + endX) / 2;
+                const midY = (startY + endY) / 2;
+                
+                const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                text.setAttribute("x", midX);
+                text.setAttribute("y", midY - 5);
+                text.setAttribute("text-anchor", "middle");
+                text.setAttribute("fill", color);
+                text.setAttribute("font-size", "11");
+                text.textContent = label.replace('\n', ' / ');
+                svg.appendChild(text);
+            }
+
+            // Стрелка на конце (маркер)
+            if (!document.getElementById("arrowhead-" + color.slice(1))) {
+                const defs = document.createElementNS("http://www.w3.org/2000/svg", "defs");
+                const marker = document.createElementNS("http://www.w3.org/2000/svg", "marker");
+                marker.setAttribute("id", "arrowhead-" + color.slice(1));
+                marker.setAttribute("markerWidth", "10");
+                marker.setAttribute("markerHeight", "10");
+                marker.setAttribute("refX", "9");
+                marker.setAttribute("refY", "3");
+                marker.setAttribute("orient", "auto");
+                const polygon = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+                polygon.setAttribute("points", "0 0, 10 3, 0 6");
+                polygon.setAttribute("fill", color);
+                marker.appendChild(polygon);
+                defs.appendChild(marker);
+                svg.appendChild(defs);
+            }
+        }
+
+        // ОБЪЯСНЕНИЕ: Запускаем все функции при загрузке страницы
+        window.onload = function() {
+            renderSystemElements();
+            renderStakeholders();
+            drawContextDiagram();
+        };
+    </script>
+</body>
+</html>
